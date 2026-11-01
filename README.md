@@ -46,10 +46,10 @@ Benchmarked on a single thread with no external dependencies.
 
 ### 1. Lock-Free Matching Engine (`include/OrderBook.hpp`)
 The core of AXIOM. A Central Limit Order Book (CLOB) with:
-- **Custom SPSC ring buffer** — built from scratch using `std::atomic` with `memory_order_acquire/release` semantics. No mutexes, no locks.
-- **Cache-line alignment** — `alignas(64)` on atomic head/tail pointers eliminates false sharing between producer and consumer threads
-- **Price-time priority** — bids sorted descending, asks ascending via `std::map`. Orders at the same price level matched FIFO via `std::list`
-- **Partial fills** — orders fill across multiple price levels until quantity is exhausted
+- **Custom SPSC ring buffer** - built from scratch using `std::atomic` with `memory_order_acquire/release` semantics. No mutexes, no locks.
+- **Cache-line alignment** - `alignas(64)` on atomic head/tail pointers eliminates false sharing between producer and consumer threads
+- **Price-time priority** - bids sorted descending, asks ascending via `std::map`. Orders at the same price level matched FIFO via `std::list`
+- **Partial fills** - orders fill across multiple price levels until quantity is exhausted
 
 ### 2. Chaos-Driven Market Simulator (`simulator/`)
 Synthetic order flow generated using the **Lorenz dynamical system** (σ=10, ρ=28, β=8/3) integrated with **Runge-Kutta 4th order**:
